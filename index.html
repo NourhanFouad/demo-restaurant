@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم بيت الشام — نسخة تجريبية</title>
+<meta name="description" content="صفحة تجريبية لمطعم: منيو بالأسعار، طلب على واتساب، مواعيد العمل والتوصيل. الأسماء والأسعار أمثلة.">
+<style>
+  :root{
+    --ink:#1d1a17;
+    --ink-2:#5b534b;
+    --line:#e9e2d8;
+    --cream:#fbf7f1;
+    --card:#ffffff;
+    --brand:#9b2c1f;
+    --brand-2:#c2452f;
+    --gold:#b8863b;
+    --ok:#1f7a4d;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 14px 96px}
+  .demo-bar{
+    background:#2b2622;color:#f6e7cf;font-size:12.5px;text-align:center;
+    padding:8px 12px;letter-spacing:.2px
+  }
+  .demo-bar b{color:#ffd9a0}
+  header.top{
+    position:sticky;top:0;z-index:20;background:rgba(251,247,241,.94);
+    backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)
+  }
+  .top-in{max-width:600px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand),#6f1d14);
+    color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px
+  }
+  .top-txt{flex:1;min-width:0}
+  .top-txt h1{font-size:16.5px;margin:0;font-weight:800}
+  .top-txt span{font-size:12px;color:var(--ink-2);display:block;margin-top:-2px}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+    background:#e7f4ec;color:var(--ok);border-radius:999px;padding:3px 9px
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+  .hero{padding:14px 0 6px}
+  .hero-card{
+    position:relative;border-radius:22px;overflow:hidden;
+    background:linear-gradient(150deg,#40241c,#7d2f1f 55%,#b8863b);
+    color:#fff;padding:18px 16px 16px;box-shadow:0 10px 24px rgba(64,36,28,.18)
+  }
+  .hero-card h2{margin:0 0 4px;font-size:22px;line-height:1.35}
+  .hero-card p{margin:0;font-size:13.5px;color:#f4e2cb}
+  .hero-plate{
+    position:absolute;inset-inline-start:-26px;bottom:-34px;width:150px;height:150px;opacity:.28;
+    background:radial-gradient(circle at 50% 45%,#ffd9a0 0 42%,transparent 43%),
+               radial-gradient(circle at 50% 45%,transparent 0 54%,#ffe9c7 55% 58%,transparent 59%);
+    border-radius:50%
+  }
+  .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .hero-tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    font-size:11.5px;padding:4px 10px;border-radius:999px}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
+    border-radius:14px;font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid transparent;
+    cursor:pointer;font-family:inherit
+  }
+  .btn-wa{background:#128c7e;color:#fff}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-brand{background:var(--brand);color:#fff}
+  h3.sec{font-size:16px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  h3.sec:before{content:"";width:4px;height:18px;border-radius:3px;background:var(--brand);display:inline-block}
+  .sec-note{font-size:12.5px;color:var(--ink-2);margin:-6px 0 12px}
+  .grid{display:grid;gap:10px}
+  .dish{
+    display:grid;grid-template-columns:84px 1fr;gap:11px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:9px;align-items:center
+  }
+  .thumb{
+    width:84px;height:84px;border-radius:12px;display:grid;place-items:center;
+    font-size:26px;color:#fff;position:relative;overflow:hidden
+  }
+  .thumb:after{content:"صورة تجريبية";position:absolute;bottom:3px;inset-inline:0;text-align:center;
+    font-size:7.5px;color:rgba(255,255,255,.85);letter-spacing:.2px}
+  .t1{background:linear-gradient(145deg,#8d3b2a,#c46a3f)}
+  .t2{background:linear-gradient(145deg,#4f6b3a,#8aa860)}
+  .t3{background:linear-gradient(145deg,#8a5a1f,#c99a4a)}
+  .t4{background:linear-gradient(145deg,#6b3a58,#a86a90)}
+  .t5{background:linear-gradient(145deg,#2f5566,#5b8fa3)}
+  .t6{background:linear-gradient(145deg,#7a3b2a,#b5705a)}
+  .dish h4{margin:0;font-size:14.5px}
+  .dish p{margin:2px 0 6px;font-size:12px;color:var(--ink-2);line-height:1.5}
+  .dish-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .price{font-weight:800;font-size:14px;color:var(--brand)}
+  .price small{font-weight:600;font-size:11px;color:var(--ink-2)}
+  .add{
+    border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:10px;
+    font-weight:800;font-size:13px;padding:6px 12px;cursor:pointer;font-family:inherit
+  }
+  .add.is-in{background:var(--brand);color:#fff}
+  .info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+  .info dt{color:var(--ink-2)}
+  .info dd{margin:0;font-weight:600}
+  .map{
+    margin-top:10px;height:120px;border-radius:12px;border:1px dashed #cfc4b4;
+    background:repeating-linear-gradient(45deg,#f3ece1,#f3ece1 10px,#efe6d8 10px,#efe6d8 20px);
+    display:grid;place-items:center;font-size:12px;color:var(--ink-2);text-align:center;padding:10px
+  }
+  .note{background:#fff8ec;border:1px solid #f0e0c4;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#6b5330}
+  footer{margin-top:24px;font-size:12px;color:var(--ink-2);text-align:center;line-height:1.9}
+  footer b{color:var(--ink)}
+  .cartbar{
+    position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(251,247,241,.97);border-top:1px solid var(--line);
+    transform:translateY(120%);transition:transform .22s ease
+  }
+  .cartbar.show{transform:translateY(0)}
+  .cart-in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .cart-sum{flex:1;font-size:12.5px;color:var(--ink-2)}
+  .cart-sum b{display:block;font-size:15px;color:var(--ink)}
+  .cart-in .btn{min-height:46px;padding:0 16px}
+  @media (min-width:520px){ .hero-card h2{font-size:25px} }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">نسخة تجريبية لعرض شكل الموقع — <b>اسم المطعم والأسعار والصور كلها أمثلة</b>، مفيش مطعم حقيقي بالاسم ده</div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">ش</div>
+    <div class="top-txt">
+      <h1>مطعم بيت الشام</h1>
+      <span>مشويات وأكل بيتي · المعادي</span>
+    </div>
+    <span class="pill"><i></i> مفتوح</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-plate" aria-hidden="true"></div>
+      <h2>أكل بيتي على أصوله،<br>يوصلك سخن</h2>
+      <p>من المطبخ للباب في ٣٠–٤٥ دقيقة داخل المعادي</p>
+      <div class="hero-tags">
+        <span>مشويات على الفحم</span>
+        <span>أوردر من ١٥٠ ج</span>
+        <span>توصيل ٢٥ ج</span>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-wa" id="heroWa" href="#">اطلب على واتساب</a>
+      <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
+    </div>
+  </section>
+
+  <h3 class="sec" id="menu">المنيو</h3>
+  <p class="sec-note">الأسعار أمثلة للعرض بس. دوس «أضف» تجمع طلبك، وبعدها ابعت الأوردر على واتساب.</p>
+
+  <h3 class="sec">المشويات</h3>
+  <div class="grid" id="g-grill"></div>
+
+  <h3 class="sec">أطباق رئيسية</h3>
+  <div class="grid" id="g-main"></div>
+
+  <h3 class="sec">مقبلات وسلطات</h3>
+  <div class="grid" id="g-start"></div>
+
+  <h3 class="sec">حلويات</h3>
+  <div class="grid" id="g-sweet"></div>
+
+  <h3 class="sec">مشروبات</h3>
+  <div class="grid" id="g-drink"></div>
+
+  <h3 class="sec">مواعيد العمل والتوصيل</h3>
+  <div class="info">
+    <dl>
+      <dt>السبت – الخميس</dt><dd>١٢ الظهر – ١ بعد منتصف الليل</dd>
+      <dt>الجمعة</dt><dd>٢ العصر – ١ بعد منتصف الليل</dd>
+      <dt>التوصيل</dt><dd>داخل المعادي، ٣٠–٤٥ دقيقة</dd>
+      <dt>أقل أوردر</dt><dd>١٥٠ ج.م + ٢٥ ج.م توصيل</dd>
+      <dt>الاستلام</dt><dd>من الفرع، جاهز في ٢٠ دقيقة</dd>
+    </dl>
+    <div class="map">خريطة المكان (مثال) — العنوان التجريبي: ٩ شارع ٧٧، المعادي</div>
+    <p class="sec-note" style="margin:10px 0 0">العنوان والمواعيد في الصفحة دي أمثلة، وفي النسخة الحقيقية بتتحط مواعيدك وعنوانك بالظبط.</p>
+  </div>
+
+  <h3 class="sec">قبل ما تطلب</h3>
+  <p class="note">الأوردر بيتبعت على واتساب المطعم برسالة فيها الأصناف والكمية والإجمالي، والمطعم يأكد الميعاد. مفيش دفع أونلاين في النسخة دي.</p>
+
+  <footer>
+    صفحة تجريبية من إعداد <b>نورهان فؤاد</b> — تصميم وبرمجة مواقع.<br>
+    مفيش هنا مطعم حقيقي، ولا تقييمات، ولا أسعار حقيقية. كل الأسماء والأرقام أمثلة للعرض.
+  </footer>
+</main>
+
+<div class="cartbar" id="cartbar">
+  <div class="cart-in">
+    <div class="cart-sum"><span id="cartCount">٠ أصناف</span><b id="cartTotal">٠ ج.م</b></div>
+    <a class="btn btn-wa" id="cartWa" href="#">اطلب على واتساب</a>
+  </div>
+</div>
+
+<script>
+  var dishes = [
+    {sec:'grill', t:'t1', ic:'🍢', n:'كباب لحم بلدي', d:'لحم مفروم على الفحم مع بصل وبقدونس، بيجي مع أرز أو عيش بلدي', p:210},
+    {sec:'grill', t:'t1', ic:'🍗', n:'شيش طاووق', d:'صدور فراخ متبلة بالزبادي والليمون، ٤ أسياخ', p:180},
+    {sec:'grill', t:'t1', ic:'🥩', n:'ريش ضاني', d:'ريش مشوية على الفحم، بالتوابل الشامية', p:320},
+    {sec:'main', t:'t6', ic:'🍲', n:'فتة باذنجان', d:'طبقات عيش محمص وباذنجان وصلصة طماطم ولبن، طبق يكفي اتنين', p:145},
+    {sec:'main', t:'t6', ic:'🍛', n:'كبة لبنية', d:'كبة مقلية في لبن مطبوخ بالنعناع، طبق فردي', p:130},
+    {sec:'main', t:'t6', ic:'🍚', n:'أرز بخاري بالدجاج', d:'أرز ببهارات البخاري مع دجاج مسلوق ومكسرات', p:165},
+    {sec:'start', t:'t2', ic:'🥗', n:'تبولة', d:'بقدونس وبرغل وطماطم وليمون، طبق وسط', p:55},
+    {sec:'start', t:'t2', ic:'🧆', n:'حمص بالطحينة', d:'حمص مهروس بالطحينة وزيت زيتون، مع عيش', p:50},
+    {sec:'start', t:'t2', ic:'🫓', n:'سمبوسك جبنة (٤ قطع)', d:'عجينة مقرمشة محشية جبنة، مقلية طازة', p:60},
+    {sec:'sweet', t:'t4', ic:'🍮', n:'كنافة بالقشطة', d:'كنافة ناعمة بالقشطة والشربات، قطعة كبيرة', p:75},
+    {sec:'sweet', t:'t4', ic:'🍯', n:'بسبوسة باللوز', d:'بسبوسة طرية بالسمن البلدي واللوز', p:45},
+    {sec:'drink', t:'t5', ic:'🍹', n:'عصير ليمون بالنعناع', d:'طازة، كوباية كبيرة', p:35},
+    {sec:'drink', t:'t5', ic:'🫖', n:'شاي مغربي', d:'شاي أخضر بالنعناع، براد صغير', p:40}
+  ];
+
+  var cart = {};
+  var fmt = function(n){ return n.toLocaleString('ar-EG') + ' ج.م'; };
+
+  function card(d, i){
+    var wrap = document.createElement('div');
+    wrap.className = 'dish';
+    wrap.innerHTML =
+      '<div class="thumb ' + d.t + '">' + d.ic + '</div>' +
+      '<div><h4>' + d.n + '</h4><p>' + d.d + '</p>' +
+      '<div class="dish-foot"><span class="price">' + d.p + ' <small>ج.م</small></span>' +
+      '<button class="add" data-i="' + i + '">أضف</button></div></div>';
+    return wrap;
+  }
+
+  var groups = {grill:'g-grill', main:'g-main', start:'g-start', sweet:'g-sweet', drink:'g-drink'};
+  dishes.forEach(function(d, i){
+    var host = document.getElementById(groups[d.sec]);
+    if (host) host.appendChild(card(d, i));
+  });
+
+  function buildMessage(){
+    var lines = ['أوردر من صفحة مطعم بيت الشام:'];
+    var total = 0;
+    Object.keys(cart).forEach(function(i){
+      var d = dishes[i], q = cart[i];
+      lines.push('• ' + d.n + ' × ' + q + ' = ' + (d.p * q) + ' ج.م');
+      total += d.p * q;
+    });
+    lines.push('الإجمالي: ' + total + ' ج.م (بدون التوصيل)');
+    lines.push('الاسم: ');
+    lines.push('العنوان: ');
+    return lines.join('\n');
+  }
+
+  function refresh(){
+    var count = 0, total = 0;
+    Object.keys(cart).forEach(function(i){ count += cart[i]; total += dishes[i].p * cart[i]; });
+    document.getElementById('cartCount').textContent = count.toLocaleString('ar-EG') + ' أصناف';
+    document.getElementById('cartTotal').textContent = fmt(total);
+    document.getElementById('cartbar').classList.toggle('show', count > 0);
+    var url = 'https://wa.me/?text=' + encodeURIComponent(buildMessage());
+    document.getElementById('cartWa').href = url;
+    document.getElementById('heroWa').href = url;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.add');
+    if (!b) return;
+    var i = b.getAttribute('data-i');
+    if (cart[i]) { delete cart[i]; b.classList.remove('is-in'); b.textContent = 'أضف'; }
+    else { cart[i] = 1; b.classList.add('is-in'); b.textContent = 'تم ✓'; }
+    refresh();
+  });
+
+  refresh();
+</script>
+</body>
+</html>
