@@ -82,8 +82,7 @@
     width:84px;height:84px;border-radius:12px;display:grid;place-items:center;
     font-size:26px;color:#fff;position:relative;overflow:hidden
   }
-  .thumb:after{content:"صورة تجريبية";position:absolute;bottom:3px;inset-inline:0;text-align:center;
-    font-size:7.5px;color:rgba(255,255,255,.85);letter-spacing:.2px}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .t1{background:linear-gradient(145deg,#8d3b2a,#c46a3f)}
   .t2{background:linear-gradient(145deg,#4f6b3a,#8aa860)}
   .t3{background:linear-gradient(145deg,#8a5a1f,#c99a4a)}
@@ -205,19 +204,19 @@
 
 <script>
   var dishes = [
-    {sec:'grill', t:'t1', ic:'🍢', n:'كباب لحم بلدي', d:'لحم مفروم على الفحم مع بصل وبقدونس، بيجي مع أرز أو عيش بلدي', p:210},
-    {sec:'grill', t:'t1', ic:'🍗', n:'شيش طاووق', d:'صدور فراخ متبلة بالزبادي والليمون، ٤ أسياخ', p:180},
-    {sec:'grill', t:'t1', ic:'🥩', n:'ريش ضاني', d:'ريش مشوية على الفحم، بالتوابل الشامية', p:320},
-    {sec:'main', t:'t6', ic:'🍲', n:'فتة باذنجان', d:'طبقات عيش محمص وباذنجان وصلصة طماطم ولبن، طبق يكفي اتنين', p:145},
-    {sec:'main', t:'t6', ic:'🍛', n:'كبة لبنية', d:'كبة مقلية في لبن مطبوخ بالنعناع، طبق فردي', p:130},
-    {sec:'main', t:'t6', ic:'🍚', n:'أرز بخاري بالدجاج', d:'أرز ببهارات البخاري مع دجاج مسلوق ومكسرات', p:165},
-    {sec:'start', t:'t2', ic:'🥗', n:'تبولة', d:'بقدونس وبرغل وطماطم وليمون، طبق وسط', p:55},
-    {sec:'start', t:'t2', ic:'🧆', n:'حمص بالطحينة', d:'حمص مهروس بالطحينة وزيت زيتون، مع عيش', p:50},
-    {sec:'start', t:'t2', ic:'🫓', n:'سمبوسك جبنة (٤ قطع)', d:'عجينة مقرمشة محشية جبنة، مقلية طازة', p:60},
-    {sec:'sweet', t:'t4', ic:'🍮', n:'كنافة بالقشطة', d:'كنافة ناعمة بالقشطة والشربات، قطعة كبيرة', p:75},
-    {sec:'sweet', t:'t4', ic:'🍯', n:'بسبوسة باللوز', d:'بسبوسة طرية بالسمن البلدي واللوز', p:45},
-    {sec:'drink', t:'t5', ic:'🍹', n:'عصير ليمون بالنعناع', d:'طازة، كوباية كبيرة', p:35},
-    {sec:'drink', t:'t5', ic:'🫖', n:'شاي مغربي', d:'شاي أخضر بالنعناع، براد صغير', p:40}
+    {sec:'grill', t:'t1', ic:'🍢', img:'kebab.jpg', n:'كباب لحم بلدي', d:'لحم مفروم على الفحم مع بصل وبقدونس، بيجي مع أرز أو عيش بلدي', p:210},
+    {sec:'grill', t:'t1', ic:'🍗', img:'tawook.jpg', n:'شيش طاووق', d:'صدور فراخ متبلة بالزبادي والليمون، ٤ أسياخ', p:180},
+    {sec:'grill', t:'t1', ic:'🥩', img:'lamb.jpg', n:'ريش ضاني', d:'ريش مشوية على الفحم، بالتوابل الشامية', p:320},
+    {sec:'main', t:'t6', ic:'🍲', img:'eggplant.jpg', n:'فتة باذنجان', d:'طبقات عيش محمص وباذنجان وصلصة طماطم ولبن، طبق يكفي اتنين', p:145},
+    {sec:'main', t:'t6', ic:'🍛', img:'kibbeh.jpg', n:'كبة لبنية', d:'كبة مقلية في لبن مطبوخ بالنعناع، طبق فردي', p:130},
+    {sec:'main', t:'t6', ic:'🍚', img:'rice.jpg', n:'أرز بخاري بالدجاج', d:'أرز ببهارات البخاري مع دجاج مسلوق ومكسرات', p:165},
+    {sec:'start', t:'t2', ic:'🥗', img:'tabbouleh.jpg', n:'تبولة', d:'بقدونس وبرغل وطماطم وليمون، طبق وسط', p:55},
+    {sec:'start', t:'t2', ic:'🧆', img:'hummus.jpg', n:'حمص بالطحينة', d:'حمص مهروس بالطحينة وزيت زيتون، مع عيش', p:50},
+    {sec:'start', t:'t2', ic:'🫓', img:'sambousak.jpg', n:'سمبوسك جبنة (٤ قطع)', d:'عجينة مقرمشة محشية جبنة، مقلية طازة', p:60},
+    {sec:'sweet', t:'t4', ic:'🍮', img:'kunafa.jpg', n:'كنافة بالقشطة', d:'كنافة ناعمة بالقشطة والشربات، قطعة كبيرة', p:75},
+    {sec:'sweet', t:'t4', ic:'🍯', img:'basbousa.jpg', n:'بسبوسة باللوز', d:'بسبوسة طرية بالسمن البلدي واللوز', p:45},
+    {sec:'drink', t:'t5', ic:'🍹', img:'lemon-mint.jpg', n:'عصير ليمون بالنعناع', d:'طازة، كوباية كبيرة', p:35},
+    {sec:'drink', t:'t5', ic:'🫖', img:'tea.jpg', n:'شاي مغربي', d:'شاي أخضر بالنعناع، براد صغير', p:40}
   ];
 
   var cart = {};
@@ -227,7 +226,7 @@
     var wrap = document.createElement('div');
     wrap.className = 'dish';
     wrap.innerHTML =
-      '<div class="thumb ' + d.t + '">' + d.ic + '</div>' +
+      '<div class="thumb ' + d.t + '"><img src="assets/img/' + d.img + '" alt="' + d.n + '" loading="lazy"></div>' +
       '<div><h4>' + d.n + '</h4><p>' + d.d + '</p>' +
       '<div class="dish-foot"><span class="price">' + d.p + ' <small>ج.م</small></span>' +
       '<button class="add" data-i="' + i + '">أضف</button></div></div>';
